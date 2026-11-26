@@ -130,7 +130,7 @@ MightApp/
 
 ## Responsabilidades da equipa
 
-- **Joana Siqueira (System Design Prompter):** paleta, tokens, estilo único das figuras MighT, layout do Card e copy de confiança (opt-in).
+- **Joana Sequeira (System Design Prompter):** paleta, tokens, estilo único das figuras MighT, layout do Card e copy de confiança (opt-in).
 - **Lennon Santos (Frontend):** ecrãs mobile clicáveis do Passo 1 ao 6 sem becos sem saída, a partir do JSON mockado.
 - **Banilson Zna (IA):** prompts em JSON para tagline/figura (Passo 1/3) e percurso e linha "porque encaixa em ti" (Passo 6), com fallback.
 - **João Couto (Backend/Match):** API e regra dos 3 MighTs, pesos (contagem ÷ total) e percentagem de semelhança, somente com opt-in e primeiro nome.
