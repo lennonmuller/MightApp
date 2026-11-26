@@ -2,7 +2,8 @@
 
 ```bash
 npm install
-npm run dev      # ou: npm run build && npm run preview
+npm run dev      # abre http://localhost:5173
+# Versão já compilada na pasta dist/ (servir com: npx vite preview)
 ```
 
 ## Quem fez o quê
@@ -11,6 +12,8 @@ npm run dev      # ou: npm run build && npm run preview
 - **Dev3**: `data/people.js`, `data/roles.js`, `data/tagLibrary.js` → usados em `Step5Discover.jsx` e `Step6Careers.jsx` (criados na integração)
 - **Dev4**: schema `{ personalidade, poder, caracter }`, Botão Mágico ("+3 MighTs" no topo / "Simular 3 MighTs da sala" no passo 3)
 - **Integração**: `lib/mightModel.js` (ponte entre chaves e fórmulas de peso/semelhança)
+
+- **Login**: `Login.jsx` (entrar/criar conta). Demo: contas guardadas só no browser (localStorage), sem servidor.
 
 ## Suposições (rever)
 - Chaves das tags alinhadas com o schema do Dev4: Dev1 (`personality/power/character`) é convertido; Dev2 `carater` → `caracter`.

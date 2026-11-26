@@ -141,7 +141,7 @@ export default function Step2Share({ sentMights = [], onSendMight, requestLink =
 
       {hasSent && (
         <div className="might-sent-summary" role="status" aria-live="polite">
-          <strong>MighTs enviados nesta sessão: {sentMights.length}</strong>
+          <strong>MighTs enviados: {sentMights.length}</strong>
           <ul>{sentMights.slice(-3).reverse().map((sent, index) => <li key={sent.id || `${sent.recipientName}-${index}`}>{sent.recipientName} · {sent.circle}</li>)}</ul>
         </div>
       )}

@@ -185,3 +185,28 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .m6-alt li { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--might-line); }
 .might-demo-button { border: 1px dashed var(--might-purple); background: #f5eaf3; color: var(--might-purple); border-radius: 999px; font: inherit; font-size: 11px; font-weight: 800; padding: 6px 10px; cursor: pointer; }
 .might-step-embed { padding-bottom: 90px; }
+
+/* ── Login ── */
+.might-login { min-height: 100vh; }
+.might-login-hero { background: linear-gradient(160deg, var(--might-purple), var(--might-blue)); color: #fff; padding: 48px 24px 36px; }
+.might-login-hero h1 { margin: 14px 0 6px; font-size: 40px; font-weight: 900; letter-spacing: -.04em; }
+.might-login-hero p { margin: 0; opacity: .9; line-height: 1.45; max-width: 28ch; }
+.might-login-mark { width: 44px; height: 44px; font-size: 24px; background: #fff; color: var(--might-purple); }
+.might-login-form { display: flex; flex-direction: column; gap: 8px; }
+.might-login-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--might-soft); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+.might-login-tabs button { border: 0; background: transparent; border-radius: 999px; padding: 10px; font: inherit; font-weight: 800; color: var(--might-muted); cursor: pointer; }
+.might-login-tabs button.is-on { background: #fff; color: var(--might-purple); box-shadow: 0 1px 4px rgba(28,30,40,.12); }
+.might-login-form .might-label { font-size: 12px; font-weight: 700; margin-top: 6px; }
+.might-login-form .might-primary-button { margin-top: 12px; }
+.might-login-error { margin: 4px 0 0; color: #a3261c; font-size: 13px; font-weight: 600; }
+.might-logout { border: 0; background: none; font: inherit; font-size: 11px; font-weight: 700; color: var(--might-muted); cursor: pointer; }
+
+/* ── Os meus pedidos ── */
+.m-req-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+.m-req-list li { display: grid; gap: 2px; border: 1px solid var(--might-line); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.m-req-list small { color: var(--might-muted); font-size: 11px; }
+.m-req-url { font-size: 12px; overflow-wrap: anywhere; color: var(--might-blue); }
+.m-req-status { justify-self: start; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--might-soft); }
+.m-req-status.is-accepted { background: #e3f2e9; color: #2c6b47; }
+.m-req-status.is-declined { background: #f6e3e1; color: #a3261c; }
+.might-saved { font-size: 11px; color: var(--might-muted); }

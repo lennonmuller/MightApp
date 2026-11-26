@@ -5,6 +5,9 @@ import Step3Profile from "./Step3Profile.jsx";
 import Step4Card from "./Step4Card.jsx";
 import Step5Discover from "./Step5Discover.jsx";
 import Step6Careers from "./Step6Careers.jsx";
+import Login from "./Login.jsx";
+import MyRequests from "./MyRequests.jsx";
+import { usePersisted } from "./lib/store.js";
 import { demoMights, toSchema } from "./lib/mightModel.js";
 import "./might.css";
 
@@ -22,14 +25,24 @@ const FLOW = [
  * See dev1/INTEGRATION.md for required fields. Without it, this shell uses
  * temporary in-memory state so Steps 1 and 2 can be exercised independently.
  */
-export default function App({ mightContext = null }) {
-  const [step, setStep] = useState(1);
-  const [localSelfMight, setLocalSelfMight] = useState(null);
-  const [localSentMights, setLocalSentMights] = useState([]);
-  const [localRequestLink, setLocalRequestLink] = useState("");
+export default function App(props) {
+  const [user, setUser] = useState(() => { try { return JSON.parse(localStorage.getItem("might-user") || "null"); } catch { return null; } });
+  function login(u) { try { localStorage.setItem("might-user", JSON.stringify(u)); } catch { /* sem storage */ } setUser(u); }
+  function logout() { try { localStorage.removeItem("might-user"); } catch { /* sem storage */ } setUser(null); }
+  if (!user) return <Login onLogin={login} />;
+  return <MightFlow {...props} user={user} onLogout={logout} />;
+}
+
+function MightFlow({ mightContext = null, user, onLogout }) {
+  const [step, setStep] = usePersisted(user.email, "step", 1);
+  const [localSelfMight, setLocalSelfMight] = usePersisted(user.email, "selfMight", null);
+  const [localSentMights, setLocalSentMights] = usePersisted(user.email, "sentMights", []);
+  const [localRequestLink, setLocalRequestLink] = usePersisted(user.email, "requestLink", "");
+  const [requestLinks, setRequestLinks] = usePersisted(user.email, "requestLinks", []);
+  const [showRequests, setShowRequests] = useState(false);
   const [shellNotice, setShellNotice] = useState("");
   // Caixa de entrada (passo 3) no schema do Dev4: { id, fromName, circle, status, tags:{personalidade,poder,caracter} }
-  const [inbox, setInbox] = useState([]);
+  const [inbox, setInbox] = usePersisted(user.email, "inbox", []);
   const [inboxVersion, setInboxVersion] = useState(0);
 
   function injectDemo() {
@@ -67,6 +80,7 @@ export default function App({ mightContext = null }) {
     const base = typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : "";
     const link = `${base}?invite=${encodeURIComponent(token)}`;
     setLocalRequestLink(link);
+    setRequestLinks((cur) => [{ url: link, createdAt: new Date().toISOString() }, ...cur]);
     return link;
   }
 
@@ -77,6 +91,7 @@ export default function App({ mightContext = null }) {
       return;
     }
     setShellNotice("");
+    setShowRequests(false);
     setStep(nextStep);
   }
 
@@ -87,8 +102,12 @@ export default function App({ mightContext = null }) {
           <span className="might-brand-mark">M</span>
           <span>MighT</span>
         </a>
-        <span className="might-topbar-caption">POTENCIAL & CARREIRAS</span>
-        <button type="button" className="might-demo-button" onClick={injectDemo} title="Simular 3 MighTs da sala">+3 MighTs</button>
+        <span className="might-saved" title={user.email}>Olá, {user.name}</span>
+        <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <button type="button" className="might-demo-button" onClick={injectDemo} title="Simular 3 MighTs da sala">+3 MighTs</button>
+          <button type="button" className="might-demo-button" onClick={() => setShowRequests(true)}>Pedidos</button>
+          <button type="button" className="might-logout" onClick={onLogout} title={`Sair (${user.email})`}>Sair</button>
+        </span>
       </header>
 
       <section className="might-progress" aria-label={`Passo ${step} de 6`}>
@@ -98,6 +117,10 @@ export default function App({ mightContext = null }) {
 
       {shellNotice && <p className="might-shell-notice" role="status">{shellNotice}</p>}
 
+      {showRequests && (
+        <MyRequests sentMights={sentMights} requestLinks={requestLinks} inbox={inbox} onClose={() => setShowRequests(false)} onGo={goToStep} />
+      )}
+      {!showRequests && (<>
       {step === 1 && <Step1Create onCreate={createSelfMight} onContinue={() => goToStep(2)} existingMight={selfMight} />}
       {step === 2 && (
         <Step2Share
@@ -132,7 +155,7 @@ export default function App({ mightContext = null }) {
       {step === 4 && (
         <div className="might-step-embed">
           <Step4Card
-            profile={{ name: "O meu MighT", tagline: selfMight?.tagline ?? "", figureSrc: null }}
+            profile={{ name: user.name, tagline: selfMight?.tagline ?? "", figureSrc: null }}
             mights={inbox}
             onBack={() => goToStep(3)}
             onNext={() => goToStep(5)}
@@ -142,6 +165,7 @@ export default function App({ mightContext = null }) {
       {step === 5 && <Step5Discover myTagSets={myTagSets} onBack={() => goToStep(4)} onNext={() => goToStep(6)} />}
       {step === 6 && <Step6Careers myTagSets={myTagSets} onRestart={() => goToStep(1)} />}
 
+      </>)}
       <nav className="might-bottom-nav" aria-label="Navegação dos seis passos">
         {FLOW.map((item) => {
           const locked = item.id >= 2 && !selfMight;
